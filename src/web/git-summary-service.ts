@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process"
 import { relative, resolve, sep } from "node:path"
 
+import type * as NativeGitBridge from "../resources/extensions/gsd/native-git-bridge.ts"
 import { resolveBridgeRuntimeConfig } from "./bridge-service.ts"
 import { requireFromWebPackage } from "./safe-import-meta-resolve.ts"
 import {
@@ -164,8 +165,8 @@ export async function collectCurrentProjectGitSummary(projectCwdOverride?: strin
   try {
     // The compiled bridge can load the platform addon through Node.
     const nodeRequire = requireFromWebPackage(import.meta.url, config.packageRoot)
-    const { nativeDetectMainBranch, nativeHasChanges, nativeHasMergeConflicts, nativeGetCurrentBranch } =
-      nodeRequire("./dist/resources/extensions/gsd/native-git-bridge.js") as typeof import("../resources/extensions/gsd/native-git-bridge.ts")
+    const gitBridge: typeof NativeGitBridge = nodeRequire("./dist/resources/extensions/gsd/native-git-bridge.js")
+    const { nativeDetectMainBranch, nativeHasChanges, nativeHasMergeConflicts, nativeGetCurrentBranch } = gitBridge
     const resolvedRepoRoot = resolve(repoRoot)
     const projectPath = repoRelativeProjectPath(projectCwd, resolvedRepoRoot)
     const allChangedFiles = collectChangedFiles(resolvedRepoRoot, projectPath)

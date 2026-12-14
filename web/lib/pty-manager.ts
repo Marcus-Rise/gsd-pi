@@ -6,6 +6,7 @@
  */
 
 import { chmodSync, existsSync, statSync } from "node:fs";
+import { createRequire } from "node:module";
 import { basename, join, dirname } from "node:path";
 import type { IPty } from "node-pty";
 import { resolveGsdCliEntry } from "../../src/web/cli-entry.ts";
@@ -214,7 +215,7 @@ function loadNodePty(): LoadedNodePty {
         continue;
       }
 
-      const nativeRequire = process.getBuiltinModule("node:module").createRequire(candidate);
+      const nativeRequire = createRequire(candidate);
       const nodePtyModule = nativeRequire(join(packageRoot, "lib", "index.js")) as typeof import("node-pty");
       return { nodePtyModule, packageRoot };
     } catch (error) {
