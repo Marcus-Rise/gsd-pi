@@ -16,7 +16,6 @@ const nextConfig = {
     unoptimized: true,
   },
   serverExternalPackages: [
-    '@opengsd/gsd-web-runtime',
     '@gsd/native',
     '@gsd/pi-ai',
     '@gsd/pi-agent-core',
@@ -27,7 +26,7 @@ const nextConfig = {
     'proper-lockfile',
   ],
   // NodeNext-style .js extension imports in src/ must resolve to .ts source.
-  // Turbopack doesn't support extensionAlias, so builds use --webpack flag.
+  // Keep extension aliases for explicit webpack builds.
   webpack: (config, { isServer }) => {
     config.resolve.extensionAlias = {
       '.js': ['.ts', '.tsx', '.js'],

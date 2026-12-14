@@ -2,6 +2,7 @@
   "name": "@opengsd/gsd-web-runtime",
   "version": "0.0.0",
   "private": true,
-  "main": "./index.cjs",
-  "types": "./index.d.cts"
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module"
 }

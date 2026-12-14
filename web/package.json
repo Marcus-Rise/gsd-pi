@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node ../scripts/prepare-web-runtime.cjs && next dev",
+    "build": "node ../scripts/prepare-web-runtime.cjs && next build",
     "start": "next start",
     "start:standalone": "node .next/standalone/web/server.js",
     "lint": "eslint .",
@@ -14,7 +14,7 @@
   "dependencies": {
     "@gsd/agent-core": "workspace:*",
     "@opengsd/contracts": "workspace:*",
-    "@opengsd/gsd-web-runtime": "file:./runtime",
+    "@opengsd/gsd-web-runtime": "link:./runtime",
     "@hookform/resolvers": "^3.9.1",
     "@lezer/highlight": "^1.2.3",
     "@mariozechner/jiti": "^2.6.2",

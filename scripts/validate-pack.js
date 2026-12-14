@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { assertInstalledWebHost } from './smoke-installed-web.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -468,6 +469,10 @@ try {
     if (err.stderr) console.log(err.stderr);
     process.exit(1);
   }
+
+  console.log('==> Starting the installed web host and checking onboarding, Git and PTY...');
+  await assertInstalledWebHost(installedRoot);
+  console.log('    Installed web host passed.');
 
   // --- Run the binary to confirm end-to-end resolution ---
   console.log('==> Running installed binary (gsd -v)...');
