@@ -25,6 +25,9 @@ async function importValidatePackWithRootPackage(rootPackageJson) {
             export function execFileSync() {
               throw new Error("npm commands must not run after an early package guard failure");
             }
+            export function spawn() {
+              throw new Error("the web host must not start after an early package guard failure");
+            }
           `,
           "node:fs": `
             export function copyFileSync() {}
