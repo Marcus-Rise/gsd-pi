@@ -831,11 +831,11 @@ export class OnboardingService {
     let completionRecord: OnboardingCompletionRecord | null = null;
     try {
       const { readOnboardingRecord, isOnboardingComplete } = await import(
-        "../resources/extensions/gsd/onboarding-state.js"
+        "../resources/extensions/gsd/onboarding-record.ts"
       );
       const r = readOnboardingRecord();
       completionRecord = {
-        completedAt: isOnboardingComplete() ? r.completedAt : null,
+        completedAt: isOnboardingComplete(r) ? r.completedAt : null,
         completedSteps: r.completedSteps,
         skippedSteps: r.skippedSteps,
         lastResumePoint: r.lastResumePoint,

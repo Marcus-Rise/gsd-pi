@@ -7,6 +7,7 @@ const repoRoot = resolve(webRoot, '..')
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
+  turbopack: { root: repoRoot },
   outputFileTracingRoot: repoRoot,
   typescript: {
     ignoreBuildErrors: true,

@@ -1,6 +1,6 @@
 import { join, normalize } from "node:path"
 
-import { sessionsDir as defaultSessionsDir } from "./app-paths.js"
+import { sessionsDir as defaultSessionsDir } from "./app-paths.ts"
 
 export function getProjectSessionsDir(cwd: string, baseSessionsDir = defaultSessionsDir): string {
   // Normalize the cwd path to prevent directory traversal
