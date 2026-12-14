@@ -5,7 +5,7 @@ let _join: typeof import("node:path").join | null = null;
 
 type DynamicImport = (specifier: string) => Promise<unknown>;
 
-const dynamicImport: DynamicImport = (specifier) => import(/* turbopackIgnore: true */ specifier);
+const dynamicImport: DynamicImport = (specifier) => import(specifier);
 const NODE_FS_SPECIFIER = "node:" + "fs";
 const NODE_OS_SPECIFIER = "node:" + "os";
 const NODE_PATH_SPECIFIER = "node:" + "path";
@@ -24,7 +24,7 @@ if (typeof process !== "undefined" && (process.versions?.node || process.version
 }
 
 import type { KnownProvider, ProviderEnv } from "./types.js";
-import { getProviderEnvValue } from "./utils/provider-env.ts";
+import { getProviderEnvValue } from "./utils/provider-env.js";
 
 export const ANTHROPIC_AUTH_TOKEN_ENV = "ANTHROPIC_AUTH_TOKEN";
 export const ANTHROPIC_OAUTH_TOKEN_ENV = "ANTHROPIC_OAUTH_TOKEN";

@@ -1,7 +1,6 @@
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-import { getEnvApiKey } from "../../packages/pi-ai/src/env-api-keys.ts";
 import {
   getOAuthProvider,
   getOAuthProviders,
@@ -9,6 +8,12 @@ import {
   type OAuthLoginCallbacks,
   type OAuthProviderInterface,
 } from "../../packages/pi-ai/dist/oauth.js";
+
+import { requireFromWebPackage } from "./safe-import-meta-resolve.ts";
+
+export const { getEnvApiKey } = requireFromWebPackage(import.meta.url)(
+  "./packages/pi-ai/dist/env-api-keys.js",
+) as typeof import("../../packages/pi-ai/dist/env-api-keys.js");
 
 export type ApiKeyCredential = {
   type: "api_key";

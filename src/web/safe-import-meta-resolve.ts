@@ -1,4 +1,4 @@
-import { dirname, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /**
@@ -30,4 +30,10 @@ export function safePackageRootFromImportUrl(
   } catch {
     return null;
   }
+}
+
+/** Load compiled CLI modules with Node from source and standalone hosts. */
+export function requireFromWebPackage(importUrl: string, packageRoot?: string): NodeRequire {
+  const root = packageRoot ?? process.env.GSD_WEB_PACKAGE_ROOT ?? safePackageRootFromImportUrl(importUrl) ?? process.cwd();
+  return process.getBuiltinModule("node:module").createRequire(join(root, "package.json"));
 }

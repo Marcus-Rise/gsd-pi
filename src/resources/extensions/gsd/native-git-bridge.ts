@@ -125,8 +125,12 @@ function loadNative(): typeof nativeModule {
   if (!NATIVE_GSD_GIT_ENABLED) return nativeModule;
 
   try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const mod = require("@gsd/native");
+    // Resolve the platform addon through Node instead of the web bundler.
+    const packageRoot = process.env.GSD_WEB_PACKAGE_ROOT;
+    const nativeRequire = process.getBuiltinModule("node:module").createRequire(
+      packageRoot ? join(packageRoot, "package.json") : import.meta.url,
+    );
+    const mod = nativeRequire("@gsd/native");
     if (mod.gitCurrentBranch && mod.gitHasChanges) {
       nativeModule = mod;
     }
