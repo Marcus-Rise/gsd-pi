@@ -1,0 +1,7 @@
+{
+  "name": "@opengsd/gsd-web-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./index.cjs",
+  "types": "./index.d.cts"
+}

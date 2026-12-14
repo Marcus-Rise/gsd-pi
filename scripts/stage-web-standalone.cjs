@@ -18,26 +18,36 @@ const COPY_OPTIONS = {
   dereference: true,
 }
 
-function overlayNodePty(targetRoot, sourceNodePtyRoot) {
-  if (!existsSync(sourceNodePtyRoot)) return []
+const WEB_RUNTIME_PACKAGE = '@opengsd/gsd-web-runtime'
 
-  const hydrated = []
-  const directTarget = join(targetRoot, 'node_modules', 'node-pty')
-  mkdirSync(join(targetRoot, 'node_modules'), { recursive: true })
-  cpSync(sourceNodePtyRoot, directTarget, COPY_OPTIONS)
-  hydrated.push(directTarget)
+function overlayStandalonePackage(targetRoot, packageName, sourceRoot) {
+  if (!existsSync(sourceRoot)) return []
 
-  const hashedNodeModulesRoot = join(targetRoot, '.next', 'node_modules')
-  if (!existsSync(hashedNodeModulesRoot)) return hydrated
+  const segments = packageName.split('/')
+  const packageBasename = segments.pop()
+  const directTarget = join(targetRoot, 'node_modules', packageName)
+  mkdirSync(dirname(directTarget), { recursive: true })
+  cpSync(sourceRoot, directTarget, COPY_OPTIONS)
 
-  for (const entry of readdirSync(hashedNodeModulesRoot, { withFileTypes: true })) {
-    if (!entry.isDirectory() || !entry.name.startsWith('node-pty-')) continue
-    const target = join(hashedNodeModulesRoot, entry.name)
-    cpSync(sourceNodePtyRoot, target, COPY_OPTIONS)
+  const hydrated = [directTarget]
+  const hashedPackageDir = join(targetRoot, '.next', 'node_modules', ...segments)
+  if (!existsSync(hashedPackageDir)) return hydrated
+
+  for (const entry of readdirSync(hashedPackageDir, { withFileTypes: true })) {
+    if (!entry.name.startsWith(`${packageBasename}-`)) continue
+    if (!entry.isDirectory() && !entry.isSymbolicLink()) continue
+    const target = join(hashedPackageDir, entry.name)
+    // npm pack drops symlinks, including Turbopack's hashed external aliases.
+    rmSync(target, { recursive: true, force: true })
+    cpSync(sourceRoot, target, COPY_OPTIONS)
     hydrated.push(target)
   }
 
   return hydrated
+}
+
+function overlayNodePty(targetRoot, sourceNodePtyRoot) {
+  return overlayStandalonePackage(targetRoot, 'node-pty', sourceNodePtyRoot)
 }
 
 // ─── pnpm virtual store flattening ──────────────────────────────────────────
@@ -214,10 +224,18 @@ function stageWebStandalone(root = resolve(__dirname, '..')) {
   }
 
   const hydratedTargets = overlayNodePty(distStandaloneRoot, sourceNodePtyRoot)
+  const runtimeTargets = overlayStandalonePackage(
+    distStandaloneRoot,
+    WEB_RUNTIME_PACKAGE,
+    join(webRoot, 'node_modules', WEB_RUNTIME_PACKAGE),
+  )
 
   console.log(`[gsd] Staged web standalone host at ${distStandaloneRoot}`)
   if (hoistedCount > 0) {
     console.log(`[gsd] Flattened ${hoistedCount} package(s) from the pnpm virtual store so they survive npm pack.`)
+  }
+  if (runtimeTargets.length > 0) {
+    console.log(`[gsd] Hydrated web runtime package in ${runtimeTargets.length} location(s).`)
   }
   if (hydratedTargets.length > 0) {
     console.log(`[gsd] Hydrated node-pty native assets in ${hydratedTargets.length} location(s).`)
@@ -231,6 +249,7 @@ module.exports = {
   hoistPnpmVirtualStore,
   removeSymlinksRecursively,
   overlayNodePty,
+  overlayStandalonePackage,
   stageWebStandalone,
 }
 

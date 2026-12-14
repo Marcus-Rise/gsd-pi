@@ -6,8 +6,8 @@
  */
 
 import { chmodSync, existsSync, statSync } from "node:fs";
-import { createRequire } from "node:module";
 import { basename, join, dirname } from "node:path";
+import { loadNodePty } from "@opengsd/gsd-web-runtime";
 import type { IPty } from "node-pty";
 import { resolveGsdCliEntry } from "../../src/web/cli-entry.ts";
 
@@ -197,7 +197,7 @@ function hasNativeAssets(packageRoot: string): boolean {
   );
 }
 
-function loadNodePty(): LoadedNodePty {
+function loadAvailableNodePty(): LoadedNodePty {
   const failures: string[] = [];
 
   for (const root of getNodePtyCandidateRoots()) {
@@ -215,8 +215,7 @@ function loadNodePty(): LoadedNodePty {
         continue;
       }
 
-      const nativeRequire = createRequire(candidate);
-      const nodePtyModule = nativeRequire(join(packageRoot, "lib", "index.js")) as typeof import("node-pty");
+      const nodePtyModule = loadNodePty(candidate);
       return { nodePtyModule, packageRoot };
     } catch (error) {
       failures.push(
@@ -244,7 +243,7 @@ export function getOrCreateSession(sessionId: string, projectCwd?: string, comma
     map.delete(sessionId);
   }
 
-  const { nodePtyModule: pty, packageRoot: nodePtyRoot } = loadNodePty();
+  const { nodePtyModule: pty, packageRoot: nodePtyRoot } = loadAvailableNodePty();
 
   // Ensure the spawn-helper binary is executable (npm doesn't always preserve permissions)
   try {

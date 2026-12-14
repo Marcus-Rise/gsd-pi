@@ -16,6 +16,7 @@ const nextConfig = {
     unoptimized: true,
   },
   serverExternalPackages: [
+    '@opengsd/gsd-web-runtime',
     '@gsd/native',
     '@gsd/pi-ai',
     '@gsd/pi-agent-core',

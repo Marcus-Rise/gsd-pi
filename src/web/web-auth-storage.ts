@@ -9,11 +9,10 @@ import {
   type OAuthProviderInterface,
 } from "../../packages/pi-ai/dist/oauth.js";
 
-import type * as PiEnvKeys from "../../packages/pi-ai/dist/env-api-keys.js";
-import { requireFromWebPackage } from "./safe-import-meta-resolve.ts";
+import { loadEnvApiKey } from "@opengsd/gsd-web-runtime";
+import { getWebPackageRoot } from "./safe-import-meta-resolve.ts";
 
-const requireModule = requireFromWebPackage(import.meta.url);
-export const { getEnvApiKey }: typeof PiEnvKeys = requireModule("./packages/pi-ai/dist/env-api-keys.js");
+export const getEnvApiKey = loadEnvApiKey(getWebPackageRoot(import.meta.url));
 
 export type ApiKeyCredential = {
   type: "api_key";
