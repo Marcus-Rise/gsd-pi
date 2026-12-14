@@ -7,7 +7,6 @@ const repoRoot = resolve(webRoot, '..')
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
-  turbopack: { root: repoRoot },
   outputFileTracingRoot: repoRoot,
   typescript: {
     ignoreBuildErrors: true,
@@ -26,7 +25,7 @@ const nextConfig = {
     'proper-lockfile',
   ],
   // NodeNext-style .js extension imports in src/ must resolve to .ts source.
-  // Keep extension aliases for explicit webpack builds.
+  // Turbopack doesn't support extensionAlias, so builds use --webpack flag.
   webpack: (config, { isServer }) => {
     config.resolve.extensionAlias = {
       '.js': ['.ts', '.tsx', '.js'],

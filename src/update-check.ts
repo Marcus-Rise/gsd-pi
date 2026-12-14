@@ -4,8 +4,8 @@ import { dirname, join, resolve as resolvePath, sep, win32 as pathWin32 } from '
 import { homedir } from 'node:os'
 import { createRequire } from 'node:module'
 import chalk from 'chalk'
-import { appRoot } from './app-paths.ts'
-import { isPnpmInstall } from './resources/shared/package-manager-detection.ts'
+import { appRoot } from './app-paths.js'
+import { isPnpmInstall } from './resources/shared/package-manager-detection.js'
 
 export { isPnpmInstall }
 

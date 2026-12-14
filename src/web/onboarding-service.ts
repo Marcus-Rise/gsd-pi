@@ -1,11 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { spawnSync } from "node:child_process";
 
+import { getEnvApiKey } from "../../packages/pi-ai/src/env-api-keys.ts";
 import type { OAuthAuthInfo, OAuthPrompt, OAuthProviderInterface } from "../../packages/pi-ai/dist/oauth.js";
-import { loadOnboardingState } from "./runtime.ts";
 import { authFilePath } from "../app-paths.ts";
-import { getWebPackageRoot } from "./safe-import-meta-resolve.ts";
-import { createOnboardingAuthStorage, getEnvApiKey, type OnboardingAuthStorage as AuthStorageInstance } from "./web-auth-storage.ts";
+import { createOnboardingAuthStorage, type OnboardingAuthStorage as AuthStorageInstance } from "./web-auth-storage.ts";
 
 type RequiredProviderCatalogEntry = {
   id: string;
@@ -831,7 +830,9 @@ export class OnboardingService {
     // Read CLI-side completion record (best-effort — never throw)
     let completionRecord: OnboardingCompletionRecord | null = null;
     try {
-      const { readOnboardingRecord, isOnboardingComplete } = loadOnboardingState(getWebPackageRoot(import.meta.url));
+      const { readOnboardingRecord, isOnboardingComplete } = await import(
+        "../resources/extensions/gsd/onboarding-state.js"
+      );
       const r = readOnboardingRecord();
       completionRecord = {
         completedAt: isOnboardingComplete() ? r.completedAt : null,

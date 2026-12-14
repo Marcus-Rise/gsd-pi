@@ -8,7 +8,6 @@
 import { execSync, execFileSync } from "node:child_process";
 import type { ExecFileSyncOptionsWithStringEncoding } from "node:child_process";
 import { existsSync, readFileSync, unlinkSync, rmSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { join } from "node:path";
 import { GSDError, GSD_GIT_ERROR } from "./errors.js";
 import { GIT_NO_PROMPT_ENV } from "./git-constants.js";
@@ -126,9 +125,8 @@ function loadNative(): typeof nativeModule {
   if (!NATIVE_GSD_GIT_ENABLED) return nativeModule;
 
   try {
-    // Resolve the platform addon through Node instead of the web bundler.
-    const nativeRequire = createRequire(import.meta.url);
-    const mod = nativeRequire("@gsd/native");
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const mod = require("@gsd/native");
     if (mod.gitCurrentBranch && mod.gitHasChanges) {
       nativeModule = mod;
     }

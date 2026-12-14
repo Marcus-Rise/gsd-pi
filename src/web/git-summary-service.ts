@@ -1,7 +1,12 @@
 import { execFileSync } from "node:child_process"
 import { relative, resolve, sep } from "node:path"
 
-import { loadGitBridge } from "./runtime.ts"
+import {
+  nativeDetectMainBranch,
+  nativeHasChanges,
+  nativeHasMergeConflicts,
+  nativeGetCurrentBranch,
+} from "../resources/extensions/gsd/native-git-bridge.ts"
 import { resolveBridgeRuntimeConfig } from "./bridge-service.ts"
 import {
   GIT_SUMMARY_SCOPE,
@@ -162,7 +167,6 @@ export async function collectCurrentProjectGitSummary(projectCwdOverride?: strin
   }
 
   try {
-    const { nativeDetectMainBranch, nativeHasChanges, nativeHasMergeConflicts, nativeGetCurrentBranch } = loadGitBridge(config.packageRoot)
     const resolvedRepoRoot = resolve(repoRoot)
     const projectPath = repoRelativeProjectPath(projectCwd, resolvedRepoRoot)
     const allChangedFiles = collectChangedFiles(resolvedRepoRoot, projectPath)

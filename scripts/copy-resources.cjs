@@ -4,18 +4,6 @@ const { createHash } = require('crypto');
 const { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } = require('fs');
 const { dirname, join } = require('path');
 
-if (process.argv.includes('--if-needed')) {
-  const root = join(__dirname, '..');
-  const gsdResources = join(root, 'dist', 'resources', 'extensions', 'gsd');
-  const { isDistResourcesStale } = require('./ensure-workspace-builds.cjs');
-  if (existsSync(join(gsdResources, 'onboarding-state.js')) &&
-      existsSync(join(gsdResources, 'native-git-bridge.js')) &&
-      !isDistResourcesStale(root)) {
-    process.exit(0);
-  }
-  process.chdir(root);
-}
-
 const SKIP_DIRS = new Set(['tests', '__tests__']);
 const SKIP_FILE_RE = /(?:^\.DS_Store$|\.test\.(?:cjs|mjs|js|json|md|py)$|\.spec\.(?:cjs|mjs|js|json|md|py)$)/;
 const FINGERPRINT_FILE = '.managed-resources-content-hash';

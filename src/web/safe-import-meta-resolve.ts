@@ -31,7 +31,3 @@ export function safePackageRootFromImportUrl(
     return null;
   }
 }
-
-export function getWebPackageRoot(importUrl: string): string {
-  return process.env.GSD_WEB_PACKAGE_ROOT || safePackageRootFromImportUrl(importUrl) || process.cwd();
-}
