@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-export async function assertInstalledWebHost(packageRoot) {
+async function assertInstalledWebHost(packageRoot) {
   const fixture = mkdtempSync(join(tmpdir(), 'gsd-installed-web-'))
   const project = join(fixture, 'project')
   const agentDir = join(fixture, 'agent')
@@ -16,6 +16,8 @@ export async function assertInstalledWebHost(packageRoot) {
 
   try {
     for (const dir of [project, agentDir, sessionsDir]) mkdirSync(dir)
+    process.env.GSD_HOME = fixture
+    process.env.GSD_CODING_AGENT_DIR = agentDir
     writeFileSync(join(agentDir, 'onboarding.json'), JSON.stringify({
       version: 1, flowVersion: 1, completedAt, completedSteps: ['fixture'], skippedSteps: [],
     }))
@@ -29,9 +31,8 @@ export async function assertInstalledWebHost(packageRoot) {
       {
         env: {
           ...process.env,
-          GSD_HOME: fixture,
-          GSD_CODING_AGENT_DIR: agentDir,
           GSD_WEB_NO_AUTH: '0',
+          GSD_ENABLE_NATIVE_GSD_GIT: '1',
           NODE_PATH: '',
         },
         pidFilePath: join(fixture, 'web.pid'),
@@ -91,3 +92,5 @@ export async function assertInstalledWebHost(packageRoot) {
     rmSync(fixture, { recursive: true, force: true, maxRetries: 3 })
   }
 }
+
+await assertInstalledWebHost(process.argv[2])

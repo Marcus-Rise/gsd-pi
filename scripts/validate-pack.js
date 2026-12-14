@@ -9,7 +9,6 @@ import { tmpdir } from 'node:os';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { assertInstalledWebHost } from './smoke-installed-web.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -471,7 +470,14 @@ try {
   }
 
   console.log('==> Starting the installed web host and checking onboarding, Git and PTY...');
-  await assertInstalledWebHost(installedRoot);
+  const smokeHome = join(installDir, 'web-smoke-home');
+  mkdirSync(smokeHome);
+  execFileSync(process.execPath, [join(__dirname, 'smoke-installed-web.mjs'), installedRoot], {
+    cwd: installDir,
+    env: { ...process.env, HOME: smokeHome, USERPROFILE: smokeHome, GSD_HOME: smokeHome },
+    stdio: 'inherit',
+    timeout: 240_000,
+  });
   console.log('    Installed web host passed.');
 
   // --- Run the binary to confirm end-to-end resolution ---

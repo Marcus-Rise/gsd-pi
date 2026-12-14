@@ -6,13 +6,9 @@ const { isDistResourcesStale } = require('./ensure-workspace-builds.cjs')
 
 const root = resolve(__dirname, '..')
 const gsdResources = join(root, 'dist', 'resources', 'extensions', 'gsd')
-const runtimeConfig = join(root, 'web', 'runtime', 'tsconfig.json')
-const options = { cwd: root, stdio: 'inherit' }
 
 if (!existsSync(join(gsdResources, 'onboarding-state.js')) ||
     !existsSync(join(gsdResources, 'native-git-bridge.js')) ||
     isDistResourcesStale(root)) {
-  execFileSync(process.execPath, [join(__dirname, 'copy-resources.cjs')], options)
+  execFileSync(process.execPath, [join(__dirname, 'copy-resources.cjs')], { cwd: root, stdio: 'inherit' })
 }
-
-execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), '-p', runtimeConfig], options)

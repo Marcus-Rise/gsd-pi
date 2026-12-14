@@ -9,7 +9,7 @@ import {
   type OAuthProviderInterface,
 } from "../../packages/pi-ai/dist/oauth.js";
 
-import { loadEnvApiKey } from "@opengsd/gsd-web-runtime";
+import { loadEnvApiKey } from "./runtime.ts";
 import { getWebPackageRoot } from "./safe-import-meta-resolve.ts";
 
 export const getEnvApiKey = loadEnvApiKey(getWebPackageRoot(import.meta.url));

@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process"
 import { relative, resolve, sep } from "node:path"
 
-import { loadGitBridge } from "@opengsd/gsd-web-runtime"
+import { loadGitBridge } from "./runtime.ts"
 import { resolveBridgeRuntimeConfig } from "./bridge-service.ts"
 import {
   GIT_SUMMARY_SCOPE,

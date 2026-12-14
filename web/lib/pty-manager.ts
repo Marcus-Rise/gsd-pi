@@ -7,7 +7,7 @@
 
 import { chmodSync, existsSync, statSync } from "node:fs";
 import { basename, join, dirname } from "node:path";
-import { loadNodePty } from "@opengsd/gsd-web-runtime";
+import { loadNodePty } from "../../src/web/runtime.ts";
 import type { IPty } from "node-pty";
 import { resolveGsdCliEntry } from "../../src/web/cli-entry.ts";
 

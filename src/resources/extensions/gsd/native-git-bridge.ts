@@ -127,10 +127,7 @@ function loadNative(): typeof nativeModule {
 
   try {
     // Resolve the platform addon through Node instead of the web bundler.
-    const packageRoot = process.env.GSD_WEB_PACKAGE_ROOT;
-    const nativeRequire = createRequire(
-      packageRoot ? join(packageRoot, "package.json") : import.meta.url,
-    );
+    const nativeRequire = createRequire(import.meta.url);
     const mod = nativeRequire("@gsd/native");
     if (mod.gitCurrentBranch && mod.gitHasChanges) {
       nativeModule = mod;

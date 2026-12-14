@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { spawnSync } from "node:child_process";
 
 import type { OAuthAuthInfo, OAuthPrompt, OAuthProviderInterface } from "../../packages/pi-ai/dist/oauth.js";
-import { loadOnboardingState } from "@opengsd/gsd-web-runtime";
+import { loadOnboardingState } from "./runtime.ts";
 import { authFilePath } from "../app-paths.ts";
 import { getWebPackageRoot } from "./safe-import-meta-resolve.ts";
 import { createOnboardingAuthStorage, getEnvApiKey, type OnboardingAuthStorage as AuthStorageInstance } from "./web-auth-storage.ts";
