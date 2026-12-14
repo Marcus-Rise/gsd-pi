@@ -22,6 +22,8 @@ async function assertInstalledWebHost(packageRoot) {
       version: 1, flowVersion: 1, completedAt, completedSteps: ['fixture'], skippedSteps: [],
     }))
     execFileSync('git', ['init', '-q', '-b', 'main'], { cwd: project })
+    execFileSync('git', ['-c', 'user.name=Smoke test', '-c', 'user.email=smoke@example.invalid',
+      'commit', '--allow-empty', '-qm', 'fixture'], { cwd: project })
     writeFileSync(join(project, 'untracked.txt'), 'fixture')
 
     const { launchWebMode } = await import(pathToFileURL(join(packageRoot, 'dist', 'web-mode.js')).href)
@@ -32,7 +34,6 @@ async function assertInstalledWebHost(packageRoot) {
         env: {
           ...process.env,
           GSD_WEB_NO_AUTH: '0',
-          GSD_ENABLE_NATIVE_GSD_GIT: '1',
           NODE_PATH: '',
         },
         pidFilePath: join(fixture, 'web.pid'),
