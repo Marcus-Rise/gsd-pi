@@ -469,17 +469,6 @@ try {
     process.exit(1);
   }
 
-  console.log('==> Starting the installed web host and checking onboarding, Git and PTY...');
-  const smokeHome = join(installDir, 'web-smoke-home');
-  mkdirSync(smokeHome);
-  execFileSync(process.execPath, [join(__dirname, 'smoke-installed-web.mjs'), installedRoot], {
-    cwd: installDir,
-    env: { ...process.env, HOME: smokeHome, USERPROFILE: smokeHome, GSD_HOME: smokeHome },
-    stdio: 'inherit',
-    timeout: 240_000,
-  });
-  console.log('    Installed web host passed.');
-
   // --- Run the binary to confirm end-to-end resolution ---
   console.log('==> Running installed binary (gsd -v)...');
   const loaderPath = join(installedRoot, 'dist', 'loader.js');

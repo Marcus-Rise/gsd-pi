@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node ../scripts/prepare-web-runtime.cjs && next dev",
-    "build": "node ../scripts/prepare-web-runtime.cjs && next build",
+    "dev": "node ../scripts/copy-resources.cjs --if-needed && next dev",
+    "build": "node ../scripts/copy-resources.cjs --if-needed && next build",
     "start": "next start",
     "start:standalone": "node .next/standalone/web/server.js",
     "lint": "eslint .",
